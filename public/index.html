@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spy Scroll</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        @media screen and (orientation:landscape) {
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+
+            }
+
+            .info-container {
+                height: 600px;
+                width: 80%;
+
+                padding-right: 0px;
+            }
+
+            .player-nav {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .v-image-container {
+                height: 400px;
+                width: 100%;
+
+            }
+
+            .v-img-1 {
+                background-image: url(./image/Virat-1.webp);
+                background-position: center;
+            }
+
+            .v-img-2 {
+                background-image: url(./image/Virat-2.webp);
+                background-position: center;
+            }
+
+            .v-img-3 {
+                background-image: url(./image/virat-3.jpg);
+                background-position: top;
+            }
+
+            .img {
+                background-repeat: no-repeat;
+                background-size: cover;
+
+            }
+
+            .img:hover {
+                transform: scale(1.02);
+                transition: 0.3s;
+            }
+
+            .item-title {
+                font-size: 40px;
+                font-weight: bold;
+                text-align: left;
+            }
+
+            .scrollspy-example {
+                overflow: auto;
+                height: 100%;
+                width: 100%;
+            }
+
+            .r-img-1 {
+                background-image: url(./image/rohit-3.jpg);
+            }
+
+            .r-img-2 {
+                background-image: url(./image/rohit-2.avif);
+            }
+
+            .r-img-3 {
+                background-image: url(./image/Rohit-1.webp);
+            }
+
+            .d-img-1 {
+                background-image: url(./image/dhoni-3.webp);
+
+            }
+
+            .d-img-2 {
+                background-image: url(./image/dhoni-2.webp);
+            }
+
+            .d-img-3 {
+                background-image: url(./image/dhoni-1.jpg);
+                background-position: left;
+            }
+
+            .k-img-1 {
+                background-image: url(./image/kapil-1.jpg);
+            }
+
+            .k-img-2 {
+                background-image: url(./image/kapil-2.webp);
+            }
+
+            .k-img-3 {
+                background-image: url(./image/kapil-3.jpeg);
+            }
+
+        }
+
+        @media screen and (orientation: portrait) {
+            .info-container {
+                height: 100vh;
+                width: 100%;
+                overflow: auto;
+
+
+            }
+
+            .first-section {
+                width: 100%;
+                position: sticky;
+                top: 0px;
+                height: 10%;
+            }
+
+            .second-section {
+                height: 90%;
+                overflow: auto;
+                width: 100%;
+            }
+
+            .player-nav {
+                display: flex;
+                flex-direction: row;
+            }
+
+            .v-image-container {
+                height: 400px;
+                width: 100%;
+
+            }
+
+            .v-img-1 {
+                background-image: url(./image/Virat-1.webp);
+                background-position: center;
+            }
+
+            .v-img-2 {
+                background-image: url(./image/Virat-2.webp);
+                background-position: center;
+            }
+
+            .v-img-3 {
+                background-image: url(./image/virat-3.jpg);
+                background-position: top;
+            }
+
+            .img {
+                background-repeat: no-repeat;
+                background-size: cover;
+
+            }
+
+            .img:hover {
+                transform: scale(1.02);
+                transition: 0.3s;
+            }
+
+            .item-title {
+                font-size: 40px;
+                font-weight: bold;
+                text-align: left;
+            }
+
+            .scrollspy-example {
+                overflow: auto;
+                height: 100%;
+                width: 100%;
+            }
+
+            .r-img-1 {
+                background-image: url(./image/rohit-3.jpg);
+                background-position: center;
+            }
+
+            .r-img-2 {
+                background-image: url(./image/Rohit-1.webp);
+                background-position: center;
+            }
+
+            .r-img-3 {
+                background-image: url(./image/rohit-2.avif);
+                background-position: center;
+            }
+
+            .d-img-1 {
+                background-image: url(./image/dhoni-3.webp);
+                background-position: center;
+
+            }
+
+            .d-img-2 {
+                background-image: url(./image/dhoni-2.webp);
+                background-position: center;
+            }
+
+            .d-img-3 {
+                background-image: url(./image/dhoni-1.jpg);
+                background-position: center;
+            }
+
+            .k-img-1 {
+                background-image: url(./image/kapil-1.jpg);
+                background-position: center;
+            }
+
+            .k-img-2 {
+                background-image: url(./image/kapil-2.webp);
+                background-position: center;
+            }
+
+            .k-img-3 {
+                background-image: url(./image/kapil-3.jpeg);
+                background-position: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body class="container-fluid">
+    <center>
+        <div class="info-container row ">
+            <div class="first-section col-4">
+                <div id="player-list" class="list-group player-nav">
+                    <a class="list-group-item list-group-item-action" href="#list-item-1">Virat Kohli</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-2">Rohit Sharma</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-3">MS Dhoni</a>
+                    <a class="list-group-item list-group-item-action" href="#list-item-4">Kapil Dev</a>
+                </div>
+            </div>
+            <div class="second-section  col-8 h-100 ">
+                <div data-bs-spy="scroll" data-bs-target="#player-list" data-bs-smooth-scroll="true"
+                    class="scrollspy-example scroll-bar" tabindex="0" data-bs-offset="0">
+
+                    <div id="list-item-1">
+                        <h4 class="item-title">Virat Kohli</h4>
+                        <div class="row v-image-container">
+                            <div class="col-7  v-img-1 img">
+
+                            </div>
+                            <div class="col-5  row">
+                                <div class="row-6 v-img-2 img "></div>
+                                <div class="row-6 v-img-3 img "></div>
+                            </div>
+                        </div>
+                        <div>
+
+                            <p class="mt-2 mb-5"> <span class="fw-bold">Vrat Kohli</span> was born on November 5, 1988
+                                in
+                                Delhi, India.</p>
+                            <p class="mt-2 text-start"> He is an Indian international cricketer, known for his
+                                exceptional
+                                batting,
+                                consistency, and
+                                aggressive style.</p>
+
+
+                            <p class="text-start"> Over time, he’s played — and captained — for the national Indian team
+                                in
+                                all three formats
+                                (Tests, ODIs, T20s), and also been a mainstay in domestic & league cricket.</p>
+
+
+                            <h2 class="my-3">🏏 Career Highlights & Achievements</h2>
+                            <h4 class="text-start"> International Career</h4>
+
+                            <div class="text-start">
+                                <p> • In Test cricket, he amassed 9,230 runs (with average ~ 46.85) across 123 Tests
+                                    before
+                                    announcing
+                                    his retirement from Test format in 2025.</p>
+
+
+                                <p> • He scored 7 double centuries in Tests — the most by any Indian batsman.</p>
+
+
+                                <p> • In limited-overs formats (ODIs, T20s) he is known for consistency, chasing targets
+                                    under
+                                    pressure, and delivering in big matches.</p>
+
+                            </div>
+                        </div>
+
+
+                        <h4 class="text-start"> Milestones & Records</h4>
+
+                        <p class="text-start">• He’s among the highest run-scorers globally in ODIs and one of the
+                            modern era’s most prolific
+                            batsmen.</p>
+
+
+                        <p class="text-start"> • In domestic / league cricket, he has been a star of Indian Premier
+                            League (IPL), representing
+                            Royal Challengers Bangalore (RCB) through all seasons.</p>
+
+
+                        <p class="text-start">• His longevity, fitness, discipline, and hunger for runs have often been
+                            praised as exemplary —
+                            many consider him a benchmark for modern cricketers.</p>
+
+
+                        <h4 class="text-start">Impact & Leadership</h4>
+
+                        <p class="text-start">• As captain, he led India across formats, setting high standards of
+                            professionalism, fitness, and
+                            mental toughness.</p>
+
+
+                        <p class="text-start">• His aggressive but consistent approach changed how many cricketers train
+                            and approach the game —
+                            especially in pressure situations.</p>
+                        <hr>
+
+                    </div>
+
+                    <div  id="list-item-2">
+                        <h4 class="item-title">Rohit Sharma</h4>
+                        <div class="row v-image-container">
+                            <div class="col-7  r-img-1 img">
+
+                            </div>
+                            <div class="col-5  row">
+                                <div class="row-6 r-img-2 img "></div>
+                                <div class="row-6 r-img-3 img "></div>
+                            </div>
+                        </div>
+                        <div>
+
+                            <p class="mt-2 mb-5"> <span class="fw-bold">Rohit Sharma</span> was born on April 30, 1987
+                                in
+                                Bansod, Maharashtra, India.</p>
+                            <p class="mt-2  text-start"> He is an Indian international cricketer, known for his elegant
+                                batting, powerful six-hitting, consistency, and calm leadership.</p>
+
+
+                            <p class="text-start"> Over his career, he has played (and captained) for the national
+                                Indian
+                                team across formats — Tests (till 2025), ODIs, and T20Is — and has been a mainstay in
+                                domestic and league cricket (especially in the Indian Premier League / IPL).</p>
+
+
+                            <h2 class="my-3">🏏 Career Highlights & Achievements</h2>
+                            <h4 class="text-start"> International Career</h4>
+
+                            <div class="text-start">
+                                <p> • Rohit made his ODI debut in June 2007 against Ireland.</p>
+
+
+                                <p> • His 264 runs against Sri Lanka in 2014 remains the highest individual score in ODI
+                                    history.</p>
+
+
+                                <p> • In World Cups: In the 2019 ODI World Cup, he scored the most centuries in a single
+                                    edition.</p>
+
+                            </div>
+
+
+                            <h4 class="text-start"> Milestones & Records</h4>
+
+                            <p class="text-start">He has scored 50+ international centuries across formats (ODIs + Tests
+                                +
+                                T20Is) — as of 2025, 33 in ODIs, 12 in Tests, and 5 in T20Is.</p>
+
+
+                            <p class="text-start"> • Among Indian batsmen, he's one of the most prolific openers and a
+                                key
+                                figure in white-ball cricket over the last 15+ years.</p>
+
+
+                            <p class="text-start">• In the IPL, Rohit has played long for Mumbai Indians (MI) and is
+                                considered one of their most successful captains. Under his leadership, MI won multiple
+                                IPL
+                                titles — showcasing his leadership skills besides batting.</p>
+
+
+                            <h4 class="text-start">Impact & Leadership</h4>
+
+                            <p class="text-start">•Rohit has hit the most sixes in international cricket (all formats
+                                combined) — a testament to his power hitting and timing.</p>
+
+
+                            <p class="text-start">• Consistency + Big-Match Temperament: Even under pressure or in big
+                                games, Rohit often delivers — whether that’s a massive ODI innings, a world-record
+                                knock, or
+                                a match-winning knock in big tournaments.</p>
+                            <hr>
+                        </div>
+
+                    </div>
+                  <div id="list-item-3">
+                      <h4  class="item-title">MS Dhoni</h4>
+
+                    <div class="row v-image-container">
+                        <div class="col-7  d-img-1 img">
+
+                        </div>
+                        <div class="col-5  row">
+                            <div class="row-6 d-img-2 img "></div>
+                            <div class="row-6 d-img-3 img "></div>
+                        </div>
+                    </div>
+                    <div>
+
+                        <p class="mt-2 mb-5"> <span class="fw-bold">MS Dhoni</span> was born on July 7, 1981 in Ranchi
+                            (then in Bihar, now Jharkhand), India.</p>
+                        <p class="mt-2 text-start">He is a former Indian international cricketer — a
+                            wicket-keeper-batsman, famous for his calm temperament, finishing ability, and
+                            unconventional captaincy style.</p>
+
+
+                        <p class="text-start"> Over his career, Dhoni played across all formats (Tests, ODIs, T20Is) for
+                            India, and has been a stalwart in domestic and league cricket — especially with Chennai
+                            Super Kings (CSK) in the Indian Premier League (IPL).</p>
+
+
+                        <h2 class="my-3">🏏 Career Highlights & Achievements</h2>
+                        <h4 class="text-start"> International Career</h4>
+
+                        <div class="text-start">
+                            <p> • Dhoni made his ODI debut on 23 December 2004 against Bangladesh.</p>
+
+
+                            <p> • His Test debut came on 2 December 2005 against Sri Lanka.</p>
+
+
+                            <p> • His highest individual scores: 224 in Tests and 183* in ODIs.</p>
+
+                        </div>
+
+
+                        <h4 class="text-start"> Milestones & Records</h4>
+
+                        <p class="text-start"> • As captain, Dhoni led India to the 2007 ICC T20 World Cup title (the
+                            inaugural T20 World Cup).</p>
+
+
+                        <p class="text-start"> • Under him, India won the 2011 ICC Cricket World Cup — a historic win
+                            for the country.</p>
+
+
+                        <p class="text-start">• He also captained India to win the 2013 ICC Champions Trophy, making him
+                            the first captain to win all three major ICC limited-overs trophies (T20 WC, ODI WC,
+                            Champions Trophy).</p>
+
+
+                        <h4 class="text-start">Impact & Leadership</h4>
+
+                        <p class="text-start">• In the IPL, Dhoni has been the face of Chennai Super Kings.</p>
+
+
+                        <p class="text-start">• Under his leadership, CSK won multiple titles — marking them among the
+                            most successful franchises in IPL history.</p>
+                        <hr>
+
+                    </div>
+                  </div>
+
+                   <div id="list-item-4">
+                     <h4  class="item-title">Kapil Dev</h4>
+                    <div class="row v-image-container">
+                        <div class="col-7  k-img-1 img">
+
+                        </div>
+                        <div class="col-5  row">
+                            <div class="row-6 k-img-2 img "></div>
+                            <div class="row-6 k-img-3 img "></div>
+                        </div>
+                    </div>
+                    <div>
+
+                        <p class="mt-2 mb-5"> <span class="fw-bold">Kapil Dev</span> was born on January 6, 1959 in
+                            Chandigarh, India.</p>
+                        <p class="mt-2 text-start"> He is a former Indian international cricketer — widely regarded as
+                            one of the
+                            greatest all-rounders in cricket history. He was a right-handed batsman and a right-arm
+                            fast-medium bowler.</p>
+
+
+                        <p class="text-start">Over his career, he played for the Indian national team in Tests and ODIs
+                            between 1978 and 1994, and was a key figure in domestic cricket as well.</p>
+
+
+                        <h2 class="my-3">🏏 Career Highlights & Achievements</h2>
+                        <h4 class="text-start"> International Career</h4>
+
+                        <div class="text-start">
+                            <p> • In Test cricket, Kapil scored 5,248 runs across his career and took 434 wickets —
+                                making him the only cricketer to have both 5,000+ Test runs and 400+ Test wickets.</p>
+
+
+                            <p> • In ODIs, he played 225 matches, scoring 3,783 runs and claiming 253 wickets.</p>
+
+
+                            <p> • He was a genuine all-rounder: capable of match-winning spells with the ball and
+                                critical innings with the bat.</p>
+
+                        </div>
+
+
+                        <div class="text-start">
+                            <h4> Captaincy & Major Trophies</h4>
+
+                            <p> • Kapil led the Indian team to its first-ever World Cup victory — the 1983 Cricket World
+                                Cup.
+                                Under his captaincy, India defeated favourites in a historic final.</p>
+
+
+                            <p> • His knock of 175 not out in a group stage match of the 1983 World Cup (versus
+                                Zimbabwe) remains
+                                one of the greatest one-day innings ever played — raising India from a precarious
+                                position.</p>
+
+
+                            <h4> Records & Style</h4>
+
+                            <p>• He is the only player in cricket history to combine 400+ Test wickets and 5,000+ Test
+                                runs.</p>
+
+
+                            <p> • He holds the feat of best bowling by an Indian captain in a Test innings — 9/83 —
+                                achieved
+                                against the mighty West Indies.</p>
+
+
+                            <p> •Youngest Indian bowler to reach 100, 200, 300 Test wickets; and the fastest Indian
+                                bowler to
+                                reach those milestones at the time.</p>
+
+
+                            <h4> Awards & Honors</h4>
+
+                            <p> • Throughout his career and post-career, Kapil has been honoured with major awards
+                                including Padma
+                                Shri (1982) and Padma Bhushan (1991).</p>
+
+
+                            <p> •He was named among the top players by leading cricket-history institutions — e.g. he
+                                has been
+                                called one of India’s greatest pace bowlers and all-rounders.</p>
+                        </div>
+
+
+
+                    </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </center>
+</body>
+
+</html>
